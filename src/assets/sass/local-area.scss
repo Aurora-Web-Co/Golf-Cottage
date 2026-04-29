@@ -1,0 +1,112 @@
+@media only screen and (min-width: 0px) {
+  #local {
+    padding: var(--sectionPadding);
+
+    .cs-container {
+      width: 100%;
+      margin: auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .line {
+      background-color: var(--primarydark);
+      height: 0.2rem;
+      flex: 1;
+      margin: 0 0 0 2rem;
+    }
+  }
+
+  #accordion {
+    .cs-container {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .divider {
+      background-color: var(--primarydark);
+      height: 0.2rem;
+    }
+
+    .accordion-item {
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 1.5rem 0;
+      color: inherit;
+      text-align: left;
+      font: var(--font);
+    }
+
+    .accordion-icon {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      position: relative;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        background-color: var(--primarydark);
+        border-radius: 2px;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+
+      &::before {
+        width: 100%;
+        height: 0.15rem;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+      }
+
+      &::after {
+        width: 0.15rem;
+        height: 100%;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+
+      .cs-text {
+        padding: 0 0 1.5rem 0;
+        color: var(--primarydark);
+        font-size: clamp(0.9rem, 1.5vw, 1.5rem);
+      }
+    }
+
+    .accordion-item.open {
+      .accordion-body {
+        grid-template-rows: 1fr;
+      }
+
+      .accordion-icon::after {
+        opacity: 0;
+        transform: translateX(-50%) rotate(90deg);
+      }
+    }
+  }
+}

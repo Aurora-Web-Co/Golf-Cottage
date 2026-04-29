@@ -1,0 +1,240 @@
+---
+title: "Site Name"
+description: "Meta description for the home page"
+permalink: "/"
+tags: "sitemap"
+---
+
+{% extends "layouts/base.html" %} {% block head %}
+<link rel="stylesheet" href="/assets/css/local.css" />
+<script defer src="/assets/js/carousel.js"></script>
+{% endblock %} {% block body %}
+
+<section id="hero">
+  <div class="cs-container">
+    <div class="cs-line-title">
+      <div class="line"></div>
+      <h1 class="cs-title">Golf Cottage</h1>
+      <div class="line"></div>
+    </div>
+    <p class="cs-topper">Self catering Accomodation</p>
+  </div>
+  <div class="gradient"></div>
+</section>
+<section id="hero-close">
+  <div class="cs-container">
+    <h3>
+      Golf Cottage is a lovely self contained cottage situated in the centre of
+      the beautiful village of Gullane on Scotland's golf coast.
+    </h3>
+  </div>
+</section>
+<section id="side-by-side">
+  <div class="cs-container">
+    <div class="cs-image">
+      <img src="assets/images/kitchen1.jpeg" />
+    </div>
+    <div class="cs-content">
+      <p class="cs-topper">The Inside</p>
+      <p class="cs-text">
+        Golf Cottage is a two-bedroom cottage which is semi-detached to our own
+        home. There are two bedrooms each with two single beds.
+      </p>
+      <p class="cs-text">
+        The lounge has seating for four, a smart TV, DVD player and a small
+        music system. The kitchen is well-equipped for self-catering and also
+        has a coffee machine, microwave, air fryer, washing machine and a dining
+        table with four chairs.
+      </p>
+    </div>
+  </div>
+</section>
+<section id="side-by-side">
+  <div class="cs-container">
+    <div class="cs-content">
+      <p class="cs-topper">The Outside</p>
+      <p class="cs-text">
+        The cottage has its own front and back door. Beyond the kitchen there is
+        a private furnished patio for guests' sole use, fitted with a table,
+        chairs, electric lighting, and an outdoor heater, for the cooler
+        evenings.
+      </p>
+      <p class="cs-text">
+        The patio steps off onto a large south facing garden. plenty of green
+        space, which catches the sun in the summer, perfect for an outdoor
+        coffee.
+      </p>
+    </div>
+    <div class="cs-image-2">
+      <img src="assets/images/backdoor6.jpeg" />
+    </div>
+  </div>
+</section>
+
+<section id="carousel">
+  <button class="cs-carousel-btn cs-prev" aria-label="Previous slide">
+    &#8249;
+  </button>
+  <div class="cs-carousel-track">
+    <div class="cs-slide">
+      <img src="/assets/images/backbedroom1.jpeg" alt="Golf Cottage" />
+    </div>
+    <div class="cs-slide">
+      <img src="/assets/images/frontbedroom1.jpeg" alt="Golf Cottage" />
+    </div>
+    <div class="cs-slide">
+      <img src="/assets/images/stairs1.jpeg" alt="Golf Cottage" />
+    </div>
+    <div class="cs-slide">
+      <img src="/assets/images/livingroom4.jpeg" alt="Golf Cottage" />
+    </div>
+    <div class="cs-slide">
+      <img src="/assets/images/kitchen4.jpeg" alt="Golf Cottage" />
+    </div>
+    <div class="cs-slide">
+      <img src="/assets/images/frontdoor3.jpeg" alt="Golf Cottage" />
+    </div>
+    <div class="cs-slide">
+      <img src="/assets/images/backdoor5.jpeg" alt="Golf Cottage" />
+    </div>
+  </div>
+  <button class="cs-carousel-btn cs-next" aria-label="Next slide">
+    &#8250;
+  </button>
+  <button
+    class="cs-carousel-btn cs-album"
+    aria-label="All Photos"
+    onclick="location.href = '/album'"
+  >
+    <img src="/assets/svgs/album-menu.svg" />
+    All Photos
+  </button>
+</section>
+
+<section id="property">
+  <div class="cs-container">
+    <div class="cs-content">
+      <p class="cs-topper">Amenities</p>
+      <div class="cs-item">
+        <div class="cs-icon">
+          <img src="/assets/svgs/wifi.svg" aria-hidden="true" />
+        </div>
+        <p class="cs-item-text">WIFI</p>
+      </div>
+      <div class="cs-item">
+        <div class="cs-icon">
+          <img src="/assets/svgs/TV.svg" aria-hidden="true" />
+        </div>
+        <p class="cs-item-text">Smart Television</p>
+      </div>
+      <div class="cs-item">
+        <div class="cs-icon">
+          <img src="/assets/svgs/shower.svg" aria-hidden="true" />
+        </div>
+        <p class="cs-item-text">Shower & Bath</p>
+      </div>
+      <div class="cs-item">
+        <div class="cs-icon">
+          <img src="/assets/svgs/beach.svg" aria-hidden="true" />
+        </div>
+        <p class="cs-item-text">Beach Access (10 min walk)</p>
+      </div>
+      <div class="cs-item">
+        <div class="cs-icon">
+          <img src="/assets/svgs/flower.svg" aria-hidden="true" />
+        </div>
+        <p class="cs-item-text">Shared Back Garden</p>
+      </div>
+    </div>
+    <div class="line"></div>
+    <div class="cs-content">
+      <p class="cs-topper">Property Layout</p>
+      <div class="cs-item">
+        <div class="cs-icon">
+          <img src="/assets/svgs/bed.svg" aria-hidden="true" />
+        </div>
+        <p class="cs-item-text">2 Bedrooms</p>
+      </div>
+      <div class="cs-item">
+        <div class="cs-icon">
+          <img src="/assets/svgs/bath.svg" aria-hidden="true" />
+        </div>
+        <p class="cs-item-text">1 Bathroom</p>
+      </div>
+      <div class="cs-item">
+        <div class="cs-icon">
+          <img src="/assets/svgs/kitchen.svg" aria-hidden="true" />
+        </div>
+        <p class="cs-item-text">Kitchen</p>
+      </div>
+      <div class="cs-item">
+        <div class="cs-icon">
+          <img src="/assets/svgs/couch.svg" aria-hidden="true" />
+        </div>
+        <p class="cs-item-text">Living Room</p>
+      </div>
+      <div class="cs-item">
+        <div class="cs-icon">
+          <img src="/assets/svgs/patio.svg" aria-hidden="true" />
+        </div>
+        <p class="cs-item-text">Private Patio</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="cs-container">
+    <p class="cs-topper">Where to find us</p>
+    <div class="line"></div>
+  </div>
+  <div class="cs-container">
+    <div class="cs-content">
+      <p class="cs-text">
+        Golf Cottage, <br />
+        36, <br />
+        Main Street, <br />
+        Gullane, <br />
+        EH31 2AA
+      </p>
+    </div>
+    <div class="cs-content">
+      <div class="map">
+        <iframe
+          loading="lazy"
+          allowfullscreen
+          src="https://www.google.com/maps/embed/v1/place?q=56.034861,-2.831250&key=AIzaSyCkw2tsK_yN8uU_Vj2u976PCUeuJE6K6hE"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="cs-container">
+    <div class="cs-content">
+      <div class="cs-line-title">
+        <div class="line"></div>
+        <p class="cs-title">Book Now</p>
+        <div class="line"></div>
+      </div>
+      <p class="cs-text">Click here to book through Airbnb</p>
+      <a href="https://www.airbnb.co.uk/rooms/51938395">Book Now</a>
+    </div>
+    <div class="cs-content">
+      <div class="cs-line-title">
+        <div class="line"></div>
+        <p class="cs-topper">Or</p>
+        <div class="line"></div>
+      </div>
+      <p class="cs-text">Enquire directly using the contact details below</p>
+      <div class="cs-details">
+        <p class="cs-text">Email: munrojulie36@gmail.com</p>
+        <div class="line-v"></div>
+        <p class="cs-text">Mobile: 0771321882 (Whatsapp only)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,350 @@
+/*-- -------------------------- -->
+<---        Core Styles         -->
+<--- -------------------------- -*/
+
+@media only screen and (min-width: 0px) {
+  :root {
+    /* Brand colours — update these per project */
+    --primarydark: #595a55;
+    --primarylight: #ebebeb;
+    --highlight: #e4bd96;
+    --secondarydark: #80909d;
+
+    /* Typography scale */
+    /* 13px - 16px */
+    --topperFontSize: clamp(1rem, 2vw, 3rem);
+    /* 31px - 49px */
+    --headerFontSize: clamp(2.5rem, 5vw, 7rem);
+    --bodyFontSize: clamp(0.7rem, 1.3vw, 2rem);
+
+    /* Spacing */
+    /* 60px - 100px top and bottom */
+    --sectionPadding: 6rem 0 2rem 0;
+
+    /* Fonts — update to match project typeface */
+    --font: "Lora";
+  }
+
+  h3 {
+    font-size: clamp(0.8rem, 1.3vw, 3rem);
+  }
+
+  @keyframes pageFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    font-family: var(--font);
+    font-size: 100%;
+    color: var(--primarydark);
+    background-color: var(--primarylight);
+    scroll-behavior: smooth;
+    animation: pageFadeIn 0.3s ease forwards;
+  }
+
+  *,
+  *:before,
+  *:after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  /* Screen reader skip link */
+  .skip {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+    &:focus {
+      top: 0;
+      left: 0;
+      z-index: 999999;
+    }
+  }
+
+  /* Common typographic helpers */
+  .cs-topper {
+    font-size: var(--topperFontSize);
+    line-height: 1.2em;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .cs-title {
+    font-size: var(--headerFontSize);
+    font-family: var(--font);
+    font-weight: 700;
+    line-height: 1.2em;
+    color: var(--primarydark);
+    margin: 0 0 1rem;
+  }
+
+  .cs-text {
+    font-size: var(--bodyFontSize);
+    line-height: 1.5em;
+    color: var(--primarylight);
+  }
+
+  /* Container */
+  .cs-container {
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  /* Button */
+  .cs-button-solid {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: var(--highlight);
+    color: var(--primarydark);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0.25rem;
+    transition: background-color 0.3s ease;
+    &:hover {
+      background-color: var(--secondarydark);
+      color: var(--primarylight);
+    }
+  }
+}
+
+/*-- -------------------------- -->
+<---         Navigation         -->
+<--- -------------------------- -*/
+
+@media only screen and (min-width: 0px) {
+  #cs-navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10000;
+    background-color: transparent;
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+
+    &.cs-hidden {
+      transform: translateY(-100%);
+    }
+    color: var(--primarylight);
+
+    &.cs-scrolled {
+      background-color: var(--primarydark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .cs-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4rem;
+    }
+
+    .cs-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      transition: filter 0.2s ease;
+      &:hover {
+        filter: brightness(0) saturate(100%) invert(62%) sepia(11%)
+          saturate(484%) hue-rotate(165deg) brightness(88%) contrast(93%);
+      }
+      img {
+        height: 1.5rem;
+        width: auto;
+      }
+    }
+
+    .cs-nav-list {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cs-nav-link {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primarylight);
+      display: inline-block;
+      padding: 0.5rem;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      &:hover {
+        color: var(--secondarydark);
+      }
+    }
+
+    .cs-menu-toggle {
+      display: none;
+    }
+  }
+}
+
+@media only screen and (max-width: 47.9375rem) {
+  #cs-navigation {
+    .cs-menu-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 1.5rem;
+      height: 1.125rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+
+      .cs-bar {
+        display: block;
+        width: 100%;
+        height: 0.15rem;
+        background-color: var(--primarylight);
+        border-radius: 1px;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+
+      &.cs-active {
+        .cs-bar:nth-child(1) {
+          transform: rotate(45deg) translate(0.35rem, 0.35rem);
+        }
+        .cs-bar:nth-child(2) {
+          opacity: 0;
+        }
+        .cs-bar:nth-child(3) {
+          transform: rotate(-45deg) translate(0.35rem, -0.35rem);
+        }
+      }
+    }
+
+    .cs-nav {
+      position: absolute;
+      top: 4rem;
+      left: 0;
+      right: 0;
+      background-color: var(--primarydark);
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.3s ease;
+
+      &.cs-open {
+        max-height: 24rem;
+      }
+    }
+
+    .cs-nav-list {
+      flex-direction: column;
+      gap: 0;
+      padding: 0.5rem 1rem 1rem;
+      align-items: flex-end;
+    }
+
+    .cs-nav-item {
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: right;
+
+      &:last-child {
+        border-bottom: none;
+        padding-top: 0.75rem;
+      }
+    }
+
+    .cs-nav-link {
+      display: block;
+      padding: 0.75rem 0;
+    }
+  }
+}
+
+/*-- -------------------------- -->
+<---           Footer           -->
+<--- -------------------------- -*/
+
+@media only screen and (min-width: 0px) {
+  #cs-footer {
+    padding: 2rem 0 1rem 0;
+    background-color: var(--primarydark);
+
+    .cs-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .cs-logo-img {
+      height: 2.5rem;
+      width: auto;
+      transition: filter 0.2s ease;
+      &:hover {
+        filter: brightness(0) saturate(100%) invert(62%) sepia(11%)
+          saturate(484%) hue-rotate(165deg) brightness(88%) contrast(93%);
+      }
+    }
+
+    .cs-header {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primarylight);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .cs-nav,
+    .cs-contact {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .cs-nav-link,
+    .cs-contact-link {
+      font-size: 0.875rem;
+      color: var(--primarylight);
+      text-decoration: none;
+      line-height: 2;
+      transition: color 0.2s ease;
+      &:hover {
+        color: var(--secondarydark);
+      }
+    }
+
+    .cs-copyright {
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--primarylight);
+      margin-top: 2rem;
+    }
+  }
+}
+
+@media only screen and (min-width: 48rem) {
+  #cs-footer {
+    .cs-container {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@media only screen and (min-width: 0px) {
+  #review {
+    padding: var(--sectionPadding);
+
+    .cs-container {
+      width: 100%;
+      margin: auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .line {
+      background-color: var(--primarydark);
+      height: 0.2rem;
+      flex: 1;
+      margin: 0 0 0 2rem;
+    }
+  }
+
+  #review-grid {
+    padding: 0 0 1rem 0;
+
+    .wrapper {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .wrapper div:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .cs-item {
+      background-color: var(--secondarydark);
+      border-radius: 2rem;
+      border: 2px var(--primarydark) solid;
+      color: var(--primarylight);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem;
+      gap: 0.5rem;
+    }
+
+    .cs-name {
+      font-weight: 700;
+      font-size: clamp(0.9rem, 1.5vw, 1.5rem);
+    }
+
+    .star {
+      flex-shrink: 0;
+
+      img {
+        height: clamp(1rem, 2vw, 2rem);
+        width: auto;
+        display: block;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 47.9375rem) {
+  #review-grid .wrapper {
+    grid-template-columns: 1fr;
+  }
+}
