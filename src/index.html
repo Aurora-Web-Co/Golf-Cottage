@@ -1,38 +1,65 @@
 ---
-title: "Site Name"
-description: "Meta description for the home page"
+title: "Golf Cottage"
+description: "A holiday cottage located in Gullane, East Lothian. Perfect for families looking for a relaxed holiday or for golfers needing a base for a golf trip around Scotland's golf coast."
 permalink: "/"
 tags: "sitemap"
 ---
 
-{% extends "layouts/base.html" %} {% block head %}
+{% extends "layouts/base.html" %} {% set heroImgSm =
+"/assets/images/beach3.jpeg" | resize({width: 800}) | webp %} {% set heroImgLg =
+"/assets/images/beach3.jpeg" | resize({width: 1600}) | webp %} {% block head %}
+<link
+  rel="preload"
+  as="image"
+  imagesrcset="{% getUrl heroImgSm %} 800w, {% getUrl heroImgLg %} 1600w"
+  imagesizes="100vw"
+  type="image/webp"
+  fetchpriority="high"
+/>
 <link rel="stylesheet" href="/assets/css/local.css" />
 <script defer src="/assets/js/carousel.js"></script>
 {% endblock %} {% block body %}
 
 <section id="hero">
+  <img
+    srcset="{% getUrl heroImgSm %} 800w, {% getUrl heroImgLg %} 1600w"
+    sizes="100vw"
+    src="{% getUrl heroImgLg %}"
+    class="cs-hero-bg"
+    alt="Gullane beach"
+    fetchpriority="high"
+  />
   <div class="cs-container">
     <div class="cs-line-title">
       <div class="line"></div>
       <h1 class="cs-title">Golf Cottage</h1>
       <div class="line"></div>
     </div>
-    <p class="cs-topper">Self catering Accomodation</p>
+    <p class="hero-subtitle">Gullane · East Lothian</p>
   </div>
-  <div class="gradient"></div>
+  <div class="cs-container cs-hero-cta">
+    <a href="/#hero-close" class="hero-button">&#8595;</a>
+  </div>
 </section>
 <section id="hero-close">
   <div class="cs-container">
-    <h3>
+    <p class="cs-topper">
       Golf Cottage is a lovely self contained cottage situated in the centre of
       the beautiful village of Gullane on Scotland's golf coast.
-    </h3>
+    </p>
   </div>
 </section>
 <section id="side-by-side">
   <div class="cs-container">
+    {% set kitchenImg = "/assets/images/kitchen1.jpeg" | resize({width: 1200}) |
+    webp %}
     <div class="cs-image">
-      <img src="assets/images/kitchen1.jpeg" />
+      <img
+        src="{% getUrl kitchenImg %}"
+        alt="Kitchen with dining table and four chairs"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <div class="cs-content">
       <p class="cs-topper">The Inside</p>
@@ -65,8 +92,15 @@ tags: "sitemap"
         coffee.
       </p>
     </div>
+    {% set backdoorImg = "/assets/images/backdoor6.jpeg" | resize({width: 1200})
+    | webp %}
     <div class="cs-image-2">
-      <img src="assets/images/backdoor6.jpeg" />
+      <img
+        src="{% getUrl backdoorImg %}"
+        alt="Private furnished patio with outdoor heater and south-facing garden"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   </div>
 </section>
@@ -75,27 +109,71 @@ tags: "sitemap"
   <button class="cs-carousel-btn cs-prev" aria-label="Previous slide">
     &#8249;
   </button>
+  {% set carouselImg1 = "/assets/images/backbedroom1.jpeg" | resize({width:
+  900}) | webp %} {% set carouselImg2 = "/assets/images/frontbedroom1.jpeg" |
+  resize({width: 900}) | webp %} {% set carouselImg3 =
+  "/assets/images/stairs1.jpeg" | resize({width: 900}) | webp %} {% set
+  carouselImg4 = "/assets/images/livingroom4.jpeg" | resize({width: 900}) | webp
+  %} {% set carouselImg5 = "/assets/images/kitchen4.jpeg" | resize({width: 900})
+  | webp %} {% set carouselImg6 = "/assets/images/frontdoor3.jpeg" |
+  resize({width: 900}) | webp %} {% set carouselImg7 =
+  "/assets/images/backdoor5.jpeg" | resize({width: 900}) | webp %}
   <div class="cs-carousel-track">
     <div class="cs-slide">
-      <img src="/assets/images/backbedroom1.jpeg" alt="Golf Cottage" />
+      <img
+        src="{% getUrl carouselImg1 %}"
+        alt="Bedroom 2 with twin beds"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <div class="cs-slide">
-      <img src="/assets/images/frontbedroom1.jpeg" alt="Golf Cottage" />
+      <img
+        src="{% getUrl carouselImg2 %}"
+        alt="Bedroom 1 with twin beds"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <div class="cs-slide">
-      <img src="/assets/images/stairs1.jpeg" alt="Golf Cottage" />
+      <img
+        src="{% getUrl carouselImg3 %}"
+        alt="Staircase"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <div class="cs-slide">
-      <img src="/assets/images/livingroom4.jpeg" alt="Golf Cottage" />
+      <img
+        src="{% getUrl carouselImg4 %}"
+        alt="Living room with seating area and smart TV"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <div class="cs-slide">
-      <img src="/assets/images/kitchen4.jpeg" alt="Golf Cottage" />
+      <img
+        src="{% getUrl carouselImg5 %}"
+        alt="Well-equipped kitchen"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <div class="cs-slide">
-      <img src="/assets/images/frontdoor3.jpeg" alt="Golf Cottage" />
+      <img
+        src="{% getUrl carouselImg6 %}"
+        alt="Front door of Golf Cottage"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <div class="cs-slide">
-      <img src="/assets/images/backdoor5.jpeg" alt="Golf Cottage" />
+      <img
+        src="{% getUrl carouselImg7 %}"
+        alt="Private patio with outdoor furniture"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   </div>
   <button class="cs-carousel-btn cs-next" aria-label="Next slide">
@@ -106,7 +184,7 @@ tags: "sitemap"
     aria-label="All Photos"
     onclick="location.href = '/album'"
   >
-    <img src="/assets/svgs/album-menu.svg" />
+    <img src="/assets/svgs/album-menu.svg" alt="" />
     All Photos
   </button>
 </section>
@@ -200,11 +278,13 @@ tags: "sitemap"
     </div>
     <div class="cs-content">
       <div class="map">
-        <iframe
-          loading="lazy"
-          allowfullscreen
-          src="https://www.google.com/maps/embed/v1/place?q=56.034861,-2.831250&key=AIzaSyCkw2tsK_yN8uU_Vj2u976PCUeuJE6K6hE"
-        ></iframe>
+        <div
+          class="cs-map-facade"
+          data-src="https://www.google.com/maps/embed/v1/place?q=56.034861,-2.831250&key=AIzaSyCkw2tsK_yN8uU_Vj2u976PCUeuJE6K6hE"
+          data-title="Map showing Golf Cottage location in Gullane, East Lothian"
+        >
+          <button type="button" class="cs-map-btn">View on Google Maps</button>
+        </div>
       </div>
     </div>
   </div>
@@ -215,11 +295,13 @@ tags: "sitemap"
     <div class="cs-content">
       <div class="cs-line-title">
         <div class="line"></div>
-        <p class="cs-title">Book Now</p>
+        <p class="cs-title">Get in touch</p>
         <div class="line"></div>
       </div>
       <p class="cs-text">Click here to book through Airbnb</p>
-      <a href="https://www.airbnb.co.uk/rooms/51938395">Book Now</a>
+      <a class="book-button" href="https://www.airbnb.co.uk/rooms/51938395"
+        >Book Now</a
+      >
     </div>
     <div class="cs-content">
       <div class="cs-line-title">
@@ -229,9 +311,19 @@ tags: "sitemap"
       </div>
       <p class="cs-text">Enquire directly using the contact details below</p>
       <div class="cs-details">
-        <p class="cs-text">Email: munrojulie36@gmail.com</p>
+        <p class="cs-text">
+          Email:
+          <a class="details" href="mailto:{{ client.email }}"
+            >munrojulie36@gmail.com</a
+          >
+        </p>
         <div class="line-v"></div>
-        <p class="cs-text">Mobile: 0771321882 (Whatsapp only)</p>
+        <p class="cs-text">
+          Mobile:
+          <a class="details" href="tel:{{ client.phoneForTel }}"
+            >0771321882(Whatsapp only)</a
+          >
+        </p>
       </div>
     </div>
   </div>

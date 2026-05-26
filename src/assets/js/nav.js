@@ -7,7 +7,7 @@
     nav.classList.add("cs-scrolled");
   } else {
     const onScroll = () =>
-      nav.classList.toggle("cs-scrolled", window.scrollY > 50);
+      nav.classList.toggle("cs-scrolled", window.scrollY > 300);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
@@ -30,4 +30,13 @@
       });
     });
   }
+
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    if (toggle && menu) {
+      menu.classList.remove("cs-open");
+      toggle.classList.remove("cs-active");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
 })();

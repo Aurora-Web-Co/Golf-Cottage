@@ -12,30 +12,15 @@
 
     /* Typography scale */
     /* 13px - 16px */
-    --topperFontSize: clamp(1rem, 2vw, 3rem);
+    --topperFontSize: clamp(1rem, 1.5vw, 3rem);
     /* 31px - 49px */
     --headerFontSize: clamp(2.5rem, 5vw, 7rem);
-    --bodyFontSize: clamp(0.7rem, 1.3vw, 2rem);
-
-    /* Spacing */
-    /* 60px - 100px top and bottom */
-    --sectionPadding: 6rem 0 2rem 0;
+    --bodyFontSize: 1rem /* Spacing */ /* 60px - 100px top and bottom */
+      --sectionPadding: 6rem 0 5rem 0;
 
     /* Fonts — update to match project typeface */
     --font: "Lora";
-  }
-
-  h3 {
-    font-size: clamp(0.8rem, 1.3vw, 3rem);
-  }
-
-  @keyframes pageFadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+    --bodyfont: "Karla";
   }
 
   html,
@@ -48,7 +33,6 @@
     color: var(--primarydark);
     background-color: var(--primarylight);
     scroll-behavior: smooth;
-    animation: pageFadeIn 0.3s ease forwards;
   }
 
   *,
@@ -76,11 +60,7 @@
   /* Common typographic helpers */
   .cs-topper {
     font-size: var(--topperFontSize);
-    line-height: 1.2em;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-weight: 700;
-    color: var(--primary);
+    letter-spacing: 0.1rem;
     display: block;
     margin-bottom: 0.25rem;
   }
@@ -88,7 +68,7 @@
   .cs-title {
     font-size: var(--headerFontSize);
     font-family: var(--font);
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.2em;
     color: var(--primarydark);
     margin: 0 0 1rem;
@@ -96,14 +76,16 @@
 
   .cs-text {
     font-size: var(--bodyFontSize);
+    font-family: var(--bodyfont);
     line-height: 1.5em;
     color: var(--primarylight);
+    font-weight: 400;
   }
 
   /* Container */
   .cs-container {
     width: 100%;
-    max-width: 80rem;
+    max-width: 70rem;
     margin: 0 auto;
     padding: 0 1rem;
   }
@@ -111,17 +93,17 @@
   /* Button */
   .cs-button-solid {
     display: inline-block;
-    padding: 0.5rem 1rem;
-    background-color: var(--highlight);
-    color: var(--primarydark);
+    padding: 0.5rem 2rem;
+    color: var(--primarylight);
+    border: var(--primarylight) solid 1px;
     font-size: 1rem;
-    font-weight: 600;
+    font-family: var(--bodyfont);
     text-decoration: none;
-    border-radius: 0.25rem;
-    transition: background-color 0.3s ease;
+    transition: 0.3s ease;
     &:hover {
-      background-color: var(--secondarydark);
-      color: var(--primarylight);
+      background-color: var(--highlight);
+      border: var(--highlight) solid 1px;
+      color: var(--primarydark);
     }
   }
 }
@@ -154,25 +136,31 @@
     }
 
     .cs-container {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       height: 4rem;
     }
 
     .cs-logo {
+      grid-column: 1;
+      justify-self: start;
       display: flex;
       align-items: center;
       text-decoration: none;
-      transition: filter 0.2s ease;
+      transition: filter 0.3s ease;
       &:hover {
-        filter: brightness(0) saturate(100%) invert(62%) sepia(11%)
-          saturate(484%) hue-rotate(165deg) brightness(88%) contrast(93%);
+        filter: brightness(0) saturate(100%) invert(82%) sepia(21%)
+          saturate(512%) hue-rotate(346deg) brightness(92%) contrast(94%);
       }
       img {
         height: 1.5rem;
         width: auto;
       }
+    }
+
+    .cs-nav {
+      grid-column: 2;
     }
 
     .cs-nav-list {
@@ -183,16 +171,25 @@
       padding: 0;
     }
 
+    .cs-contact-desktop {
+      grid-column: 3;
+      justify-self: end;
+    }
+
+    .cs-contact-mobile {
+      display: none;
+    }
+
     .cs-nav-link {
       font-size: 1rem;
-      font-weight: 700;
+      font-family: var(--bodyfont);
       color: var(--primarylight);
       display: inline-block;
       padding: 0.5rem;
       text-decoration: none;
       transition: color 0.2s ease;
       &:hover {
-        color: var(--secondarydark);
+        color: var(--highlight);
       }
     }
 
@@ -238,6 +235,19 @@
           transform: rotate(-45deg) translate(0.35rem, -0.35rem);
         }
       }
+    }
+
+    .cs-container {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .cs-contact-desktop {
+      display: none;
+    }
+
+    .cs-contact-mobile {
+      display: block;
     }
 
     .cs-nav {
@@ -318,6 +328,7 @@
       list-style: none;
       padding: 0;
       margin: 0;
+      font-family: var(--bodyfont);
     }
 
     .cs-nav-link,
@@ -345,6 +356,92 @@
   #cs-footer {
     .cs-container {
       grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+}
+
+/*-- -------------------------- -->
+<---          Lightbox           -->
+<--- -------------------------- -*/
+
+.cs-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+
+  &.cs-lightbox-open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .cs-lightbox-inner {
+    position: relative;
+    width: 80vw;
+    max-width: 40rem;
+  }
+
+  .cs-lightbox-track {
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+
+  .cs-lightbox-slides {
+    display: flex;
+    transition: transform 0.35s ease;
+
+    img {
+      flex: 0 0 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      display: block;
+    }
+  }
+
+  .cs-lightbox-controls {
+    display: flex;
+    justify-content: center;
+    gap: 5rem;
+    margin-top: 0.75rem;
+  }
+
+  .cs-lightbox-prev,
+  .cs-lightbox-next {
+    background: none;
+    border: none;
+    color: var(--primarylight);
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--highlight);
+    }
+  }
+
+  .cs-lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--primarylight);
+    font-size: 3rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
     }
   }
 }

@@ -5,10 +5,50 @@ permalink: "/album/"
 tags: "sitemap"
 ---
 
-{% extends "layouts/base.html" %} {% block head %}
+{% extends "layouts/base.html" %}
+{% set albumImg1 = "/assets/images/frontdoor3.jpeg" | resize({width: 800}) | webp %}
+{% block head %}
+<link rel="preload" as="image" href="{% getUrl albumImg1 %}" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/album.css" />
 <script defer src="/assets/js/album.js"></script>
-{% endblock %} {% block body %}
+{% endblock %} {% block body %} {% set
+albumImg2 = "/assets/images/frontdoor1.jpeg" | resize({width: 800}) | webp %} {%
+set albumImg3 = "/assets/images/frontdoor2.jpeg" | resize({width: 800}) | webp
+%} {% set albumImg4 = "/assets/images/stairs1.jpeg" | resize({width: 800}) |
+webp %} {% set albumImg5 = "/assets/images/frontbedroom1.jpeg" | resize({width:
+800}) | webp %} {% set albumImg6 = "/assets/images/frontbedroom3.jpeg" |
+resize({width: 800}) | webp %} {% set albumImg7 =
+"/assets/images/frontbedroom2.jpeg" | resize({width: 800}) | webp %} {% set
+albumImg8 = "/assets/images/bathroom1.jpeg" | resize({width: 800}) | webp %} {%
+set albumImg9 = "/assets/images/bathroom2.jpeg" | resize({width: 800}) | webp %}
+{% set albumImg10 = "/assets/images/bathroom3.jpeg" | resize({width: 800}) |
+webp %} {% set albumImg11 = "/assets/images/bathroom4.jpeg" | resize({width:
+800}) | webp %} {% set albumImg12 = "/assets/images/backbedroom1.jpeg" |
+resize({width: 800}) | webp %} {% set albumImg13 =
+"/assets/images/backbedroom2.jpeg" | resize({width: 800}) | webp %} {% set
+albumImg14 = "/assets/images/backbedroom3.jpeg" | resize({width: 800}) | webp %}
+{% set albumImg15 = "/assets/images/backbedroom4.jpeg" | resize({width: 800}) |
+webp %} {% set albumImg16 = "/assets/images/backbedroom5.jpeg" | resize({width:
+800}) | webp %} {% set albumImg17 = "/assets/images/stairs2.jpeg" |
+resize({width: 800}) | webp %} {% set albumImg18 =
+"/assets/images/livingroom3.jpeg" | resize({width: 800}) | webp %} {% set
+albumImg19 = "/assets/images/livingroom1.jpeg" | resize({width: 800}) | webp %}
+{% set albumImg20 = "/assets/images/livingroom2.jpeg" | resize({width: 800}) |
+webp %} {% set albumImg21 = "/assets/images/livingroom4.jpeg" | resize({width:
+800}) | webp %} {% set albumImg22 = "/assets/images/livingroom5.jpeg" |
+resize({width: 800}) | webp %} {% set albumImg23 =
+"/assets/images/kitchen4.jpeg" | resize({width: 800}) | webp %} {% set
+albumImg24 = "/assets/images/kitchen5.jpeg" | resize({width: 800}) | webp %} {%
+set albumImg25 = "/assets/images/kitchen2.jpeg" | resize({width: 800}) | webp %}
+{% set albumImg26 = "/assets/images/kitchen1.jpeg" | resize({width: 800}) | webp
+%} {% set albumImg27 = "/assets/images/kitchen3.jpeg" | resize({width: 800}) |
+webp %} {% set albumImg28 = "/assets/images/backdoor4.jpeg" | resize({width:
+800}) | webp %} {% set albumImg29 = "/assets/images/backdoor2.jpeg" |
+resize({width: 800}) | webp %} {% set albumImg30 =
+"/assets/images/backdoor1.jpeg" | resize({width: 800}) | webp %} {% set
+albumImg31 = "/assets/images/backdoor3.jpeg" | resize({width: 800}) | webp %} {%
+set albumImg32 = "/assets/images/backdoor5.jpeg" | resize({width: 800}) | webp
+%}
 
 <section id="album">
   <div class="cs-container">
@@ -19,131 +59,131 @@ tags: "sitemap"
     <div class="cs-content">
       <ul class="wrapper">
         <li>
-          <img src="/assets/images/frontdoor3.jpeg" />
+          <img src="{% getUrl albumImg1 %}" alt="Front door of Golf Cottage" fetchpriority="high" decoding="async" />
           <p class="cs-text">Front Door</p>
         </li>
         <li>
-          <img src="/assets/images/frontdoor1.jpeg" />
+          <img src="{% getUrl albumImg2 %}" alt="Front door of Golf Cottage" loading="lazy" decoding="async" />
           <p class="cs-text">Front Door</p>
         </li>
         <li>
-          <img src="/assets/images/frontdoor2.jpeg" />
+          <img src="{% getUrl albumImg3 %}" alt="Front door of Golf Cottage" loading="lazy" decoding="async" />
           <p class="cs-text">Front Door</p>
         </li>
         <li>
-          <img src="/assets/images/stairs1.jpeg" />
+          <img src="{% getUrl albumImg4 %}" alt="Staircase" loading="lazy" decoding="async" />
           <p class="cs-text">Stairs</p>
         </li>
         <li>
-          <img src="/assets/images/frontbedroom1.jpeg" />
+          <img src="{% getUrl albumImg5 %}" alt="Bedroom 1 with twin beds" loading="lazy" decoding="async" />
           <p class="cs-text">Bedroom 1</p>
         </li>
         <li class="landscape">
-          <img src="/assets/images/frontbedroom3.jpeg" />
+          <img src="{% getUrl albumImg6 %}" alt="Bedroom 1 with twin beds" loading="lazy" decoding="async" />
           <p class="cs-text">Bedroom 1</p>
         </li>
         <li>
-          <img src="/assets/images/frontbedroom2.jpeg" />
+          <img src="{% getUrl albumImg7 %}" alt="Bedroom 1 with twin beds" loading="lazy" decoding="async" />
           <p class="cs-text">Bedroom 1</p>
         </li>
         <li>
-          <img src="/assets/images/bathroom1.jpeg" />
+          <img src="{% getUrl albumImg8 %}" alt="Bathroom with shower and bath" loading="lazy" decoding="async" />
           <p class="cs-text">Bathroom</p>
         </li>
         <li>
-          <img src="/assets/images/bathroom2.jpeg" />
+          <img src="{% getUrl albumImg9 %}" alt="Bathroom with shower and bath" loading="lazy" decoding="async" />
           <p class="cs-text">Bathroom</p>
         </li>
         <li>
-          <img src="/assets/images/bathroom3.jpeg" />
+          <img src="{% getUrl albumImg10 %}" alt="Bathroom with shower and bath" loading="lazy" decoding="async" />
           <p class="cs-text">Bathroom</p>
         </li>
         <li>
-          <img src="/assets/images/bathroom4.jpeg" />
+          <img src="{% getUrl albumImg11 %}" alt="Bathroom with shower and bath" loading="lazy" decoding="async" />
           <p class="cs-text">Bathroom</p>
         </li>
         <li>
-          <img src="/assets/images/backbedroom1.jpeg" />
+          <img src="{% getUrl albumImg12 %}" alt="Bedroom 2 with twin beds" loading="lazy" decoding="async" />
           <p class="cs-text">Bedroom 2</p>
         </li>
         <li>
-          <img src="/assets/images/backbedroom2.jpeg" />
+          <img src="{% getUrl albumImg13 %}" alt="Bedroom 2 with twin beds" loading="lazy" decoding="async" />
           <p class="cs-text">Bedroom 2</p>
         </li>
         <li>
-          <img src="/assets/images/backbedroom3.jpeg" />
+          <img src="{% getUrl albumImg14 %}" alt="Bedroom 2 with twin beds" loading="lazy" decoding="async" />
           <p class="cs-text">Bedroom 2</p>
         </li>
         <li>
-          <img src="/assets/images/backbedroom4.jpeg" />
+          <img src="{% getUrl albumImg15 %}" alt="Bedroom 2 with twin beds" loading="lazy" decoding="async" />
           <p class="cs-text">Bedroom 2</p>
         </li>
         <li>
-          <img src="/assets/images/backbedroom5.jpeg" />
+          <img src="{% getUrl albumImg16 %}" alt="Bedroom 2 with twin beds" loading="lazy" decoding="async" />
           <p class="cs-text">Bedroom 2</p>
         </li>
         <li>
-          <img src="/assets/images/stairs2.jpeg" />
+          <img src="{% getUrl albumImg17 %}" alt="Staircase" loading="lazy" decoding="async" />
           <p class="cs-text">Stairs</p>
         </li>
         <li>
-          <img src="/assets/images/livingroom3.jpeg" />
+          <img src="{% getUrl albumImg18 %}" alt="Living room with sofa seating and smart TV" loading="lazy" decoding="async" />
           <p class="cs-text">Living Room</p>
         </li>
         <li>
-          <img src="/assets/images/livingroom1.jpeg" />
+          <img src="{% getUrl albumImg19 %}" alt="Living room with sofa seating and smart TV" loading="lazy" decoding="async" />
           <p class="cs-text">Living Room</p>
         </li>
         <li>
-          <img src="/assets/images/livingroom2.jpeg" />
+          <img src="{% getUrl albumImg20 %}" alt="Living room with sofa seating and smart TV" loading="lazy" decoding="async" />
           <p class="cs-text">Living Room</p>
         </li>
         <li>
-          <img src="/assets/images/livingroom4.jpeg" />
+          <img src="{% getUrl albumImg21 %}" alt="Living room with sofa seating and smart TV" loading="lazy" decoding="async" />
           <p class="cs-text">Living Room</p>
         </li>
         <li>
-          <img src="/assets/images/livingroom5.jpeg" />
+          <img src="{% getUrl albumImg22 %}" alt="Living room with sofa seating and smart TV" loading="lazy" decoding="async" />
           <p class="cs-text">Living Room</p>
         </li>
         <li>
-          <img src="/assets/images/kitchen4.jpeg" />
+          <img src="{% getUrl albumImg23 %}" alt="Kitchen with dining table and four chairs" loading="lazy" decoding="async" />
           <p class="cs-text">Kitchen</p>
         </li>
         <li>
-          <img src="/assets/images/kitchen5.jpg" />
+          <img src="{% getUrl albumImg24 %}" alt="Kitchen with dining table and four chairs" loading="lazy" decoding="async" />
           <p class="cs-text">Kitchen</p>
         </li>
         <li>
-          <img src="/assets/images/kitchen2.jpeg" />
+          <img src="{% getUrl albumImg25 %}" alt="Kitchen with dining table and four chairs" loading="lazy" decoding="async" />
           <p class="cs-text">Kitchen</p>
         </li>
         <li class="landscape">
-          <img src="/assets/images/kitchen1.jpeg" />
+          <img src="{% getUrl albumImg26 %}" alt="Kitchen with dining table and four chairs" loading="lazy" decoding="async" />
           <p class="cs-text">Kitchen</p>
         </li>
         <li>
-          <img src="/assets/images/kitchen3.jpeg" />
+          <img src="{% getUrl albumImg27 %}" alt="Kitchen with dining table and four chairs" loading="lazy" decoding="async" />
           <p class="cs-text">Kitchen</p>
         </li>
         <li>
-          <img src="/assets/images/backdoor4.jpeg" />
+          <img src="{% getUrl albumImg28 %}" alt="Private patio with table, chairs and outdoor heater" loading="lazy" decoding="async" />
           <p class="cs-text">Patio</p>
         </li>
         <li>
-          <img src="/assets/images/backdoor2.jpeg" />
+          <img src="{% getUrl albumImg29 %}" alt="Private patio with table, chairs and outdoor heater" loading="lazy" decoding="async" />
           <p class="cs-text">Patio</p>
         </li>
         <li>
-          <img src="/assets/images/backdoor1.jpeg" />
+          <img src="{% getUrl albumImg30 %}" alt="Private patio with table, chairs and outdoor heater" loading="lazy" decoding="async" />
           <p class="cs-text">Patio</p>
         </li>
         <li>
-          <img src="/assets/images/backdoor3.jpeg" />
+          <img src="{% getUrl albumImg31 %}" alt="Private patio with table, chairs and outdoor heater" loading="lazy" decoding="async" />
           <p class="cs-text">Patio</p>
         </li>
         <li>
-          <img src="/assets/images/backdoor5.jpeg" />
+          <img src="{% getUrl albumImg32 %}" alt="Private patio with table, chairs and outdoor heater" loading="lazy" decoding="async" />
           <p class="cs-text">Patio</p>
         </li>
       </ul>
